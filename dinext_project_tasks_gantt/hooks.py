@@ -352,3 +352,4 @@ from dinext_project_tasks_gantt.virtual_task.mirrors.tag import install_tag_dele
 
 install_tag_delete_mirror()
 
+dinext_dashboard_providers = ["dinext_project_tasks_gantt.dashboard.provide"]

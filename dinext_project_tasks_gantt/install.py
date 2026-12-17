@@ -26,9 +26,6 @@ def detach_owned_project_team_fields() -> None:
 
 def after_install() -> None:
 	detach_owned_project_team_fields()
-	from dinext_project_tasks_gantt.setup.dinext_hub import register_dinext_hub_items
-
-	register_dinext_hub_items()
 
 
 def report_form_contract_lint() -> list[str]:
@@ -51,7 +48,5 @@ def report_form_contract_lint() -> list[str]:
 
 
 def after_migrate() -> None:
-	from dinext_project_tasks_gantt.setup.dinext_hub import register_dinext_hub_items
 
-	register_dinext_hub_items()
 	report_form_contract_lint()
