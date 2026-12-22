@@ -1,12 +1,53 @@
 context("Task critical path", () => {
+	const openCriticalTask = () => {
+		const fixture = Cypress.env("criticalPath");
+		cy.login(fixture.user, fixture.password);
+		cy.openDesk(`/app/task/${encodeURIComponent(fixture.critical[0])}`);
+	};
+
 	before(() => {
-		cy.task("criticalPathFixture", "seed_critical_path", { timeout: 180000 }).then((fixture) => {
-			Cypress.env("criticalPath", fixture);
-		});
+		cy.task("criticalPathFixture", "seed_critical_path", { timeout: 180000 }).then(
+			(fixture) => {
+				Cypress.env("criticalPath", fixture);
+			}
+		);
 	});
 
 	after(() => {
 		cy.task("criticalPathFixture", "cleanup_critical_path", { timeout: 180000 });
+	});
+
+	it("shows dates, dependencies and accounting fields in their Task tabs", () => {
+		openCriticalTask();
+
+		const fields = {
+			exp_start_date: "custom_timeline",
+			act_start_date: "custom_timeline",
+			depends_on: "custom_dependencies",
+			custom_relations: "custom_dependencies",
+			custom_account_table: "custom_accounting_data",
+		};
+		for (const [field, tab] of Object.entries(fields)) {
+			cy.get(`.frappe-control[data-fieldname="${field}"]`, { timeout: 15000 })
+				.closest('[role="tabpanel"]')
+				.should("have.attr", "id", `task-${tab}`);
+		}
+	});
+
+	it("keeps the review date under More Info with optional Git fields", () => {
+		openCriticalTask();
+		if (Cypress.env("withoutGit")) {
+			cy.window()
+				.its("cur_frm.meta.fields")
+				.should((fields) => {
+					expect(fields.map((field) => field.fieldname)).not.to.include(
+						"custom_gitlab_tab"
+					);
+				});
+		}
+		cy.get('.frappe-control[data-fieldname="review_date"]', { timeout: 15000 })
+			.closest('[role="tabpanel"]')
+			.should("have.attr", "id", "task-custom_more_info");
 	});
 
 	it("highlights the critical chain only after the toolbar checkbox is turned on", () => {
