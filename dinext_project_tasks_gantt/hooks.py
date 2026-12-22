@@ -4,6 +4,7 @@ app_publisher = "Dinext"
 app_description = "Dinext Project Tasks Gantt"
 app_email = "info@dinext.ru"
 app_license = "GNU General Public License (v3)"
+workflow_approval_canonical_statuses = 1
 
 fixtures = [
     {
@@ -346,3 +347,9 @@ doc_events = {
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+# Снятие тега не вызывает doc_events Tag Link (db.delete). Патч живёт, пока загружены hooks.
+from dinext_project_tasks_gantt.virtual_task.mirrors.tag import install_tag_delete_mirror
+
+install_tag_delete_mirror()
+
+dinext_dashboard_providers = ["dinext_project_tasks_gantt.dashboard.provide"]
