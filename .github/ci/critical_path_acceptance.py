@@ -32,6 +32,7 @@ def main() -> None:
 		"CYPRESS_baseUrl": "http://127.0.0.1:8000",
 		"CYPRESS_benchPath": str(bench),
 		"CYPRESS_site": "ci.test",
+		"CYPRESS_withoutGit": "true",
 	}
 	with (output / "server.log").open("w") as server_log:
 		server = subprocess.Popen(

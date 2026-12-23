@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import frappe
+from frappe.sessions import clear_sessions
 from frappe.tests.ui_test_helpers import whitelist_for_tests
 from frappe.utils.password import update_password
 
@@ -169,6 +170,7 @@ def seed_critical_path() -> dict:
 @whitelist_for_tests
 def cleanup_critical_path() -> dict:
 	"""Delete the Cypress tasks, project, reference records, calendar and user."""
+	clear_sessions(user=USER, force=True)
 	_delete_tasks()
 	_delete_projects()
 	holiday = frappe.db.get_value("Holiday List", {"holiday_list_name": HOLIDAY_LIST}, "name")
