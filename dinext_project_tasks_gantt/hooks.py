@@ -33,8 +33,9 @@ fixtures = [
     },
     {
         "doctype": "Property Setter",
-        "filters": [
-            ["module", "in", ["Dinext Project Tasks Gantt"]]
+        "or_filters": [
+            ["module", "in", ["Dinext Project Tasks Gantt"]],
+            ["name", "in", ["Task-main-field_order"]],
         ]
     },
     #{
