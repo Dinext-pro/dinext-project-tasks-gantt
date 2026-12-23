@@ -2,7 +2,8 @@ context("Task critical path", () => {
 	const openCriticalTask = () => {
 		const fixture = Cypress.env("criticalPath");
 		cy.login(fixture.user, fixture.password);
-		cy.openDesk(`/app/task/${encodeURIComponent(fixture.critical[0])}`);
+		cy.openDesk();
+		cy.window().then(({ frappe }) => frappe.set_route("Form", "Task", fixture.critical[0]));
 	};
 
 	before(() => {
